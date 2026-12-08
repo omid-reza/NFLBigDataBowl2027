@@ -21,7 +21,7 @@
     "alpha_conformal": 0.1,
     "_alpha_conformal": "As in configs/growing_into.json.",
     "seasons": "2023,2024,2025",
-    "_seasons": "Comma-separated, not a list (CLAUDE.md section 7).",
+    "_seasons": "Comma-separated, not a list",
     "n_draws": 200,
     "_n_draws": "Equal-exposure draws per player-season.",
     "n_boot": 2000,
