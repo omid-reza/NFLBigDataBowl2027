@@ -11,7 +11,7 @@
         100
     ],
     "seasons": "2023,2024,2025",
-    "_seasons": "Comma-separated, not a list: a top-level list is a grid axis (CLAUDE.md section 7).",
+    "_seasons": "Comma-separated, not a list: a top-level list is a grid axis",
     "min_routes": "20,30,50",
     "_min_routes": "Separation only, screened inside the task (comma-separated, not a grid axis): route minimums per receiver-season. A minimum of m routes is an equal-exposure draw of m routes, so a receiver-season qualifies with m or more. Check 1 uses 30, with 20 as its fallback. Other traits record it and ignore it.",
     "n_draws": 200,
