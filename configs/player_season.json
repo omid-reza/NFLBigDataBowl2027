@@ -1,0 +1,59 @@
+{
+    "_comment": "Equal-exposure player-season values (src/exp_player_season.py). Grid: trait x plays_per_draw, six tasks. Reads data/processed/traits/{trait}_{season}.parquet for the seasons below and writes data/processed/traits/player_season_{trait}_{plays_per_draw}.parquet (row-level, never committed) and a JSON summary in outputs/player_season/. Per-draw statistic: p90 of R (speed), median of each get-off part, mean of the raw separation. Run it after game_traits. Definitions: docs/PROJECT_SPEC.md section 5 and section 12 (Q2, Q7).",
+    "trait": [
+        "speed",
+        "getoff",
+        "separation"
+    ],
+    "plays_per_draw": [
+        50,
+        100
+    ],
+    "seasons": "2023,2024,2025",
+    "_seasons": "Comma-separated, not a list: a top-level list is a grid axis (CLAUDE.md section 7).",
+    "n_draws": 200,
+    "master_seed": 2027,
+    "num_seeds": 2,
+    "_seeds": "The stored values use master_seed. num_seeds further seeds, derived from master_seed as in the template, repeat the draws only to report in the summary how much the values move between seeds.",
+    "executor": {
+        "_comments": {
+            "exec_name": "Name of the script to run (without extension). The script is expected in src/",
+            "output_dir": "Directory for experiment results (default: outputs/)",
+            "log_dir": "Directory for executor stdout/stderr logs (default: outputs/logs)"
+        },
+        "exec_name": "exp_player_season",
+        "output_dir": "outputs",
+        "log_dir": "outputs/logs"
+    },
+    "slurm": {
+        "_comments": {
+            "cores": "CPUs per task (--cpus-per-task)",
+            "nodes": "Number of nodes (--nodes)",
+            "time": "Max runtime in D-HH:MM format (--time)",
+            "memory": "Memory per job (--mem)",
+            "partition": "SLURM partition (--partition). Leave empty on Alliance clusters: the scheduler picks one, and naming one can lengthen the wait",
+            "account": "Alliance allocation (--account), e.g. def-<pi>. Required when you belong to more than one allocation",
+            "email": "Email for notifications (--mail-user), leave empty to disable",
+            "email_type": "When to email: NONE, BEGIN, END, FAIL, ALL (--mail-type)",
+            "log_dir": "Directory for SLURM stdout/stderr logs (default: outputs/slurm_logs)",
+            "job_name": "Job name shown in squeue (--job-name)",
+            "exclude": "Nodes to exclude (--exclude), leave empty for none",
+            "constraint": "Node constraints (--constraint), leave empty for none",
+            "gres": "Generic resources like GPUs (--gres), e.g. 'gpu:1', leave empty for none",
+            "max_concurrent": "Max array tasks running simultaneously (appended as %N to --array). Leave empty for unlimited."
+        },
+        "cores": 2,
+        "nodes": 1,
+        "time": "0-01:00",
+        "memory": "16G",
+        "partition": "",
+        "account": "",
+        "email": "",
+        "email_type": "FAIL",
+        "log_dir": "outputs/slurm_logs",
+        "job_name": "bdb27-player-season",
+        "exclude": "",
+        "constraint": "",
+        "gres": ""
+    }
+}

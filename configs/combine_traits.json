@@ -1,0 +1,49 @@
+{
+    "_comment": "Combine traits, one row per player (src/exp_combine_traits.py, one task): the reference speed C, the valid 40-yard attempts and their SS05 range, and a check of the first-movement threshold (theta recomputed from the Combine rest frames, per-player rest-frame shares, 40-yard clips that start at rest). Writes data/processed/traits/combine.parquet (row-level, never committed) and a JSON summary in outputs/combine_traits/. Run it before game_traits, which takes C from it. Definitions: docs/PROJECT_SPEC.md T1, T2 and section 12 (Q3, Q18, Q21).",
+    "measurement_config": "configs/measurement.json",
+    "_measurement_config": "Shared measurement constants; the script takes movement_threshold_yds (theta) from it.",
+    "master_seed": 2027,
+    "num_seeds": 0,
+    "_seeds": "Template contract: every script takes master_seed and num_seeds. This one draws no random numbers, so it records them and does not use them.",
+    "executor": {
+        "_comments": {
+            "exec_name": "Name of the script to run (without extension). The script is expected in src/",
+            "output_dir": "Directory for experiment results (default: outputs/)",
+            "log_dir": "Directory for executor stdout/stderr logs (default: outputs/logs)"
+        },
+        "exec_name": "exp_combine_traits",
+        "output_dir": "outputs",
+        "log_dir": "outputs/logs"
+    },
+    "slurm": {
+        "_comments": {
+            "cores": "CPUs per task (--cpus-per-task)",
+            "nodes": "Number of nodes (--nodes)",
+            "time": "Max runtime in D-HH:MM format (--time)",
+            "memory": "Memory per job (--mem)",
+            "partition": "SLURM partition (--partition). Leave empty on Alliance clusters: the scheduler picks one, and naming one can lengthen the wait",
+            "account": "Alliance allocation (--account), e.g. def-<pi>. Required when you belong to more than one allocation",
+            "email": "Email for notifications (--mail-user), leave empty to disable",
+            "email_type": "When to email: NONE, BEGIN, END, FAIL, ALL (--mail-type)",
+            "log_dir": "Directory for SLURM stdout/stderr logs (default: outputs/slurm_logs)",
+            "job_name": "Job name shown in squeue (--job-name)",
+            "exclude": "Nodes to exclude (--exclude), leave empty for none",
+            "constraint": "Node constraints (--constraint), leave empty for none",
+            "gres": "Generic resources like GPUs (--gres), e.g. 'gpu:1', leave empty for none",
+            "max_concurrent": "Max array tasks running simultaneously (appended as %N to --array). Leave empty for unlimited."
+        },
+        "cores": 2,
+        "nodes": 1,
+        "time": "0-01:00",
+        "memory": "16G",
+        "partition": "",
+        "account": "",
+        "email": "",
+        "email_type": "FAIL",
+        "log_dir": "outputs/slurm_logs",
+        "job_name": "bdb27-combine-traits",
+        "exclude": "",
+        "constraint": "",
+        "gres": ""
+    }
+}

@@ -1,0 +1,63 @@
+{
+    "_comment": "H1 (anchoring) and H2 (development): the growth model (src/exp_growth.py; docs/PROJECT_SPEC.md Step 5 and section 12, Q23). Grid: trait, one task per trait that passed the go or no-go screen (speed only). Each task measures every player-season with equal exposure, in yd/s, fits a multilevel model with statsmodels MixedLM (player-season value on position group, Combine measure C, experience year and age; random intercept and random slope on experience year per player) and writes the shares of the variation from the Combine, stable player differences, experience, age and noise, each with a player-bootstrap interval, plus the permutation nulls of the family tests H1_speed and H2_speed, to outputs/growth/. Aggregates only.",
+    "trait": [
+        "speed"
+    ],
+    "_trait": "Grid axis: the traits that passed the screen. Speed (T1) is the only one.",
+    "plays_per_draw": 50,
+    "_plays_per_draw": "Equal-exposure draw size of a speed player-season: 50 plays, the size at which speed passed the go or no-go screen (the fallback from 100; docs/SCREEN_REPORT.md).",
+    "seasons": "2023,2024,2025",
+    "_seasons": "Comma-separated, not a list: a top-level list is a grid axis (CLAUDE.md section 7).",
+    "n_draws": 200,
+    "_n_draws": "Equal-exposure draws per player-season.",
+    "n_boot": 500,
+    "_n_boot": "Player-bootstrap resamples; each refits both models (main and with the C x experience interaction).",
+    "ci": 0.95,
+    "_ci": "Coverage of the percentile intervals.",
+    "family_config": "configs/family.json",
+    "_family_config": "The pre-specified family of tests (not an experiment config). The script hosts the tests whose experiment and task match, reads their permutation count from it and records its SHA-256.",
+    "master_seed": 2027,
+    "num_seeds": 0,
+    "_seeds": "master_seed seeds the equal-exposure draws (as in player_season and the screen, so the speed values equal the stored player-season tables) and every player bootstrap. Each family test draws its permutations from its own seed, derived from configs/family.json's master_seed and the test id. num_seeds is part of the template contract; it is recorded and not used.",
+    "executor": {
+        "_comments": {
+            "exec_name": "Name of the script to run (without extension). The script is expected in src/",
+            "output_dir": "Directory for experiment results (default: outputs/)",
+            "log_dir": "Directory for executor stdout/stderr logs (default: outputs/logs)"
+        },
+        "exec_name": "exp_growth",
+        "output_dir": "outputs",
+        "log_dir": "outputs/logs"
+    },
+    "slurm": {
+        "_comments": {
+            "cores": "CPUs per task (--cpus-per-task)",
+            "nodes": "Number of nodes (--nodes)",
+            "time": "Max runtime in D-HH:MM format (--time)",
+            "memory": "Memory per job (--mem)",
+            "partition": "SLURM partition (--partition). Leave empty on Alliance clusters: the scheduler picks one, and naming one can lengthen the wait",
+            "account": "Alliance allocation (--account), e.g. def-<pi>. Required when you belong to more than one allocation",
+            "email": "Email for notifications (--mail-user), leave empty to disable",
+            "email_type": "When to email: NONE, BEGIN, END, FAIL, ALL (--mail-type)",
+            "log_dir": "Directory for SLURM stdout/stderr logs (default: outputs/slurm_logs)",
+            "job_name": "Job name shown in squeue (--job-name)",
+            "exclude": "Nodes to exclude (--exclude), leave empty for none",
+            "constraint": "Node constraints (--constraint), leave empty for none",
+            "gres": "Generic resources like GPUs (--gres), e.g. 'gpu:1', leave empty for none",
+            "max_concurrent": "Max array tasks running simultaneously (appended as %N to --array). Leave empty for unlimited."
+        },
+        "cores": 2,
+        "nodes": 1,
+        "time": "0-02:00",
+        "memory": "8G",
+        "partition": "",
+        "account": "",
+        "email": "",
+        "email_type": "FAIL",
+        "log_dir": "outputs/slurm_logs",
+        "job_name": "bdb27-growth",
+        "exclude": "",
+        "constraint": "",
+        "gres": ""
+    }
+}

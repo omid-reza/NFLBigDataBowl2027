@@ -1,0 +1,70 @@
+{
+    "_comment": "H5 (fading signal; src/exp_fading.py; docs/PROJECT_SPEC.md Step 8 and section 12, Q25). Grid: outcome, two tasks. Each player's result is built separately per experience year with equal exposure. The same Combine-only ridge model (features below, fixed penalty) is fitted to each year of one draft class and evaluated on the same year of the other, for the same players (results in years 1 and 2 and every feature), in both directions; route references come from the training class only. Writes held-out R^2 per year, the drop from year 1 to year 2 with a paired player bootstrap, the 2023 class's years 1 to 3 (leave one player out, descriptive) and the permutation null of the family test to outputs/fading/.",
+    "outcome": [
+        "separation",
+        "pressure_rate"
+    ],
+    "_outcome": "Grid axis: route-adjusted separation (WR, TE) and pressure rate (DL-group pass rushes with time_to_pressure set; spec section 12, Q4).",
+    "features": "combine_height,combine_weight,forty,ten_yd_split,combine_ss05",
+    "_features": "Comma-separated, not a list (CLAUDE.md section 7): size (height, weight), the official times (40-yard dash, 10-yard split) and the Combine reference speed C (combine.parquet). Players missing any of them are left out.",
+    "ridge_alpha": 1.0,
+    "_ridge_alpha": "Ridge penalty on the standardised features, fixed in advance: no search.",
+    "min_routes": 30,
+    "_min_routes": "Separation: equal-exposure draw size per receiver-season (routes), as screened (check 1).",
+    "min_rushes": 50,
+    "_min_rushes": "Pressure rate: equal-exposure draw size per player-season (pass rushes), the DL fallback of the screen.",
+    "seasons": "2023,2024,2025",
+    "_seasons": "Comma-separated, not a list (CLAUDE.md section 7).",
+    "n_draws": 200,
+    "_n_draws": "Equal-exposure draws per player-season.",
+    "n_boot": 2000,
+    "_n_boot": "Player-bootstrap resamples (spec Step 10 default).",
+    "ci": 0.95,
+    "_ci": "Coverage of the percentile intervals.",
+    "family_config": "configs/family.json",
+    "_family_config": "The pre-specified family of tests (not an experiment config). The script hosts the tests whose experiment and task match, reads their permutation count from it and records its SHA-256.",
+    "master_seed": 2027,
+    "num_seeds": 0,
+    "_seeds": "master_seed seeds the equal-exposure draws (as in player_season and the screen, so the speed values equal the stored player-season tables) and every player bootstrap. Each family test draws its permutations from its own seed, derived from configs/family.json's master_seed and the test id. num_seeds is part of the template contract; it is recorded and not used.",
+    "executor": {
+        "_comments": {
+            "exec_name": "Name of the script to run (without extension). The script is expected in src/",
+            "output_dir": "Directory for experiment results (default: outputs/)",
+            "log_dir": "Directory for executor stdout/stderr logs (default: outputs/logs)"
+        },
+        "exec_name": "exp_fading",
+        "output_dir": "outputs",
+        "log_dir": "outputs/logs"
+    },
+    "slurm": {
+        "_comments": {
+            "cores": "CPUs per task (--cpus-per-task)",
+            "nodes": "Number of nodes (--nodes)",
+            "time": "Max runtime in D-HH:MM format (--time)",
+            "memory": "Memory per job (--mem)",
+            "partition": "SLURM partition (--partition). Leave empty on Alliance clusters: the scheduler picks one, and naming one can lengthen the wait",
+            "account": "Alliance allocation (--account), e.g. def-<pi>. Required when you belong to more than one allocation",
+            "email": "Email for notifications (--mail-user), leave empty to disable",
+            "email_type": "When to email: NONE, BEGIN, END, FAIL, ALL (--mail-type)",
+            "log_dir": "Directory for SLURM stdout/stderr logs (default: outputs/slurm_logs)",
+            "job_name": "Job name shown in squeue (--job-name)",
+            "exclude": "Nodes to exclude (--exclude), leave empty for none",
+            "constraint": "Node constraints (--constraint), leave empty for none",
+            "gres": "Generic resources like GPUs (--gres), e.g. 'gpu:1', leave empty for none",
+            "max_concurrent": "Max array tasks running simultaneously (appended as %N to --array). Leave empty for unlimited."
+        },
+        "cores": 2,
+        "nodes": 1,
+        "time": "0-01:00",
+        "memory": "8G",
+        "partition": "",
+        "account": "",
+        "email": "",
+        "email_type": "FAIL",
+        "log_dir": "outputs/slurm_logs",
+        "job_name": "bdb27-fading",
+        "exclude": "",
+        "constraint": "",
+        "gres": ""
+    }
+}

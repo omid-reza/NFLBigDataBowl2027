@@ -1,0 +1,5 @@
+{
+    "_comment": "Measurement constants that every experiment shares. This is not an experiment config: it has no executor or slurm section, and scripts/run.sh and scripts/submit_slurm.sh never read it. An experiment script loads it and passes the values to bdb27, for example with bdb27.getoff.movement_threshold_from_config. Definitions: docs/PROJECT_SPEC.md, T2 and section 12 (Q3).",
+    "movement_threshold_yds": 0.6,
+    "_movement_threshold_yds": "First-movement speed threshold for get-off, in yd/s, chosen from Combine data only. It is the 99th percentile (0.6009, rounded to 0.60) of the recomputed speed over 3,308 frames, in 405 attempts by 289 players across all Combine drills, at which a player stands still (bdb27.getoff.rest_frames: every frame within 5 frames before and after lies within 0.25 yd). Source: src/measurement_checks.py, Slurm job 5955054, 24 Nov 2026; the same value again in job 5957343."
+}
