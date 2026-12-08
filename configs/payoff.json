@@ -9,7 +9,7 @@
     "min_routes": 30,
     "_min_routes": "Equal-exposure draw size of a receiver-season's separation: 30 routes, the size at which separation was screened (check 1).",
     "seasons": "2023,2024,2025",
-    "_seasons": "Comma-separated, not a list (CLAUDE.md section 7).",
+    "_seasons": "Comma-separated, not a list",
     "n_draws": 200,
     "_n_draws": "Equal-exposure draws per player-season.",
     "n_boot": 2000,
