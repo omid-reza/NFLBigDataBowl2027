@@ -159,11 +159,6 @@ data/**/*csv
 # Ignore vscode things
 **.DS_Store
 
-# ---------------------------------------------------------------------------
-# Drafted or Developed? project rules (see CLAUDE.md)
-# Competition data is CC BY-NC and must never be committed.
-# `.env` (secrets) is already ignored in the "Environments" block above.
-# ---------------------------------------------------------------------------
 
 # Local reference material (proposal drafts, earlier reports)
 reference/
