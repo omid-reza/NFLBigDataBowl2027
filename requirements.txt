@@ -1,0 +1,30 @@
+# Direct dependencies, pinned from `pip freeze` after the build of 17 Nov 2026
+# (job 27706051, Nibi). Install with scripts/setup_env.sh --create, which uses
+# the Alliance wheelhouse (`pip install --no-index`). Pins omit the wheelhouse's
+# "+computecanada" local tag; `==X.Y.Z` still matches those wheels.
+
+# Provided by modules (arrow/18.1.0, scipy-stack/2026a and its ipykernel/2026a);
+# pip treats them as installed when the modules are loaded.
+numpy==2.4.2
+pandas==3.0.0
+pyarrow==18.1.0
+scipy==1.17.0
+matplotlib==3.10.8
+ipykernel==7.1.0
+
+# Installed into the virtualenv from the wheelhouse.
+polars==2.1.0
+scikit-learn==1.8.0
+statsmodels==0.14.6
+click==8.5.1
+tqdm==4.70.1
+nbconvert==7.17.2
+pytest==9.2.0
+
+# Not in the wheelhouse, so the build takes these two from PyPI (and lists them
+# in $ENV_DIR/.from_pypi); their dependencies still come from the wheelhouse.
+# The wheelhouse's kaggle 1.6.17 only knows username + key (KAGGLE_USERNAME,
+# KAGGLE_KEY); kaggle >= 1.8 reads a new-style KAGGLE_API_TOKEN through kagglesdk.
+# kagglesdk is pinned too because the authentication code lives there.
+kaggle==2.2.5
+kagglesdk==0.1.38
