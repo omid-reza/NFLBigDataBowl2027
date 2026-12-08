@@ -10,7 +10,7 @@
         100
     ],
     "seasons": "2023,2024,2025",
-    "_seasons": "Comma-separated, not a list: a top-level list is a grid axis (CLAUDE.md section 7).",
+    "_seasons": "Comma-separated, not a list: a top-level list is a grid axis.",
     "n_draws": 200,
     "master_seed": 2027,
     "num_seeds": 2,
