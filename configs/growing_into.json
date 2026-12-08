@@ -12,7 +12,7 @@
     "plays_per_draw": 50,
     "_plays_per_draw": "Equal-exposure draw size of a speed player-season: 50 plays, the size at which speed passed the go or no-go screen (the fallback from 100; docs/SCREEN_REPORT.md). Each half of year 1 uses half of it (25 plays).",
     "seasons": "2023,2024,2025",
-    "_seasons": "Comma-separated, not a list (CLAUDE.md section 7).",
+    "_seasons": "Comma-separated, not a list.",
     "n_draws": 200,
     "_n_draws": "Equal-exposure draws per player-season and per half.",
     "n_boot": 2000,
